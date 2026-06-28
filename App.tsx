@@ -1,45 +1,13 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import HomeScreen, { ToolId } from './screens/HomeScreen';
+import ScreenTimeoutScreen from './screens/ScreenTimeoutScreen';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+export default function App() {
+  const [currentTool, setCurrentTool] = useState<ToolId | null>(null);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  if (currentTool === 'screenTimeout') {
+    return <ScreenTimeoutScreen onBack={() => setCurrentTool(null)} />;
+  }
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+  return <HomeScreen onSelectTool={setCurrentTool} />;
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

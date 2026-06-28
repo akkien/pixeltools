@@ -1,0 +1,12 @@
+[package]
+name = "timeout_engine"
+version = "0.1.0"
+edition = "2024"
+
+[lib] 
+crate-type = ["cdylib"] # create a dynamic library, including .so file for Linux. See https://doc.rust-lang.org/reference/linkage.html
+
+[dependencies]
+jni = "0.22"
+android_logger = "0.15"
+log = "0.4" # use 0.4 instead of 0.4.33 to allow patch updates. See https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies
